@@ -1,0 +1,22 @@
+[
+  {"id": 1, "type": "single", "question": "投标保证金什么时候退？", "expect": "answer", "doc": "doc2.pdf", "page": 20},
+  {"id": 2, "type": "single", "question": "中标人的投标保证金什么时候退？", "expect": "answer", "doc": "doc2.pdf", "page": 20},
+  {"id": 3, "type": "single", "question": "未中标人的投标保证金什么时候退？", "expect": "answer", "doc": "doc2.pdf", "page": 20},
+  {"id": 4, "type": "single", "question": "市质检院设备购置项目的总工期是多少天，建设地点在哪里？", "expect": "answer", "doc": "doc2.pdf", "page": 41},
+  {"id": 5, "type": "single", "question": "设备在质保期内不符合质量标准时，违约金比例和处理要求是什么？", "expect": "answer", "doc": "doc2.pdf", "page": 67},
+  {"id": 6, "type": "single", "question": "投标人须知里的投标保证金要求是什么？", "expect": "answer", "doc": "doc2.pdf", "page": 9},
+  {"id": 7, "type": "single", "question": "建设工程施工合同示范文本中，什么是单价合同？", "expect": "answer", "doc": "doc3.pdf", "page": 47},
+  {"id": 8, "type": "single", "question": "合同履行期间材料单价涨跌幅超过约定比例时如何调整？", "expect": "answer", "doc": "doc3.pdf", "page": 77},
+  {"id": 9, "type": "single", "question": "竣工结算申请和竣工退场在施工合同示范文本第几条约定？", "expect": "answer", "doc": "doc3.pdf", "page": 80},
+  {"id": 10, "type": "single", "question": "北京市政府采购招标文件的项目名称和项目编号是什么？", "expect": "answer", "doc": "doc2.pdf", "page": 1},
+  {"id": 11, "type": "cross", "question": "设备交付总工期180个日历日是在哪份文件里规定的？", "expect": "answer", "doc": "doc2.pdf", "page": 41},
+  {"id": 12, "type": "cross", "question": "采购代理机构北京汇诚金桥国际招标咨询有限公司出现在哪份文件？", "expect": "answer", "doc": "doc2.pdf", "page": 1},
+  {"id": 13, "type": "cross", "question": "材料单价涨跌幅以基准价格为基础调整的条款属于哪份文件第几页？", "expect": "answer", "doc": "doc3.pdf", "page": 77},
+  {"id": 14, "type": "cross", "question": "单价合同的定义是在政府采购招标文件还是施工合同示范文本里？", "expect": "answer", "doc": "doc3.pdf", "page": 47},
+  {"id": 15, "type": "cross", "question": "竣工结算审核和竣工付款申请单期限在哪份文件第几页？", "expect": "answer", "doc": "doc3.pdf", "page": 80},
+  {"id": 16, "type": "refuse", "question": "该项目具体哪一天正式开工？", "expect": "refuse", "doc": null, "page": null},
+  {"id": 17, "type": "refuse", "question": "项目经理的姓名和联系电话是多少？", "expect": "refuse", "doc": null, "page": null},
+  {"id": 18, "type": "refuse", "question": "现场需要配备几名专职施工员？", "expect": "refuse", "doc": null, "page": null},
+  {"id": 19, "type": "refuse", "question": "该项目最终中标成交金额是多少万元？", "expect": "refuse", "doc": null, "page": null},
+  {"id": 20, "type": "refuse", "question": "合同清单里每项综合单价的具体税率是多少？", "expect": "refuse", "doc": null, "page": null}
+]

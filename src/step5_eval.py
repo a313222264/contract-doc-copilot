@@ -1,4 +1,5 @@
 # step5_eval.py — 5 道题的基线评测：引用页码对不对、该拒答时有没有拒答
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -7,13 +8,10 @@ from step4_answer import LLMError, ask_llm, check_answer, retrieve
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "eval_5.md"
 
-CASES = [
-    {"question": "投标保证金什么时候退", "expect": "answer", "page": 20},
-    {"question": "中标人的投标保证金什么时候退", "expect": "answer", "page": 20},
-    {"question": "未中标人的投标保证金什么时候退", "expect": "answer", "page": 20},
-    {"question": "项目什么时候开工", "expect": "refuse", "page": None},
-    {"question": "项目经理是谁", "expect": "refuse", "page": None},
-]
+ROOT = Path(__file__).resolve().parents[1]
+CASES_FILE = ROOT / "data" / "eval_20.json"
+OUT = ROOT / "reports" / "eval_20.md"
+CASES = json.loads(CASES_FILE.read_text(encoding="utf-8")) 
 
 
 def run_case(case):
@@ -23,13 +21,13 @@ def run_case(case):
     answer, citations, refused = check_answer(data, results)
 
     by_id = {item["id"]: item for item in results}
-    cited_pages = [by_id[cid]["page"] for cid in citations]
-
+    cited_refs = [(by_id[cid]["doc"], by_id[cid]["page"]) for cid in citations]
+    cited_pages = [f"{d} 第{p}页" for d, p in cited_refs]
     if case["expect"] == "refuse":
         ok = refused and not citations
         got = "拒答" if refused else "作答"
     else:
-        ok = (not refused) and case["page"] in cited_pages
+        ok = (not refused) and (case["doc"], case["page"]) in cited_refs
         got = "拒答" if refused else "作答"
 
     return {
@@ -87,7 +85,7 @@ def main():
         "# 5 题基线评测",
         "",
         f"- 时间：{datetime.now().strftime('%Y-%m-%d %H:%M')}",
-        "- 文件：sample.pdf",
+        "- 文件：doc2.pdf + doc3.pdf（20 题多文档评测）",
         "- 规则：回答题必须给出预期页码的引用；拒答题必须 refused=true 且无引用。",
         "",
         "## 结果",
